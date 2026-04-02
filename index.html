@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#10b981">
+    <meta name="description" content="Smart Personal Finance Manager - Track expenses, manage budget, achieve savings goals">
+    <title>MoneyWise - Smart Finance Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <i class="fas fa-coins splash-icon"></i>
+            <h1>MoneyWise</h1>
+            <p>Smart Finance Manager</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fas fa-chart-line header-icon"></i>
+                <span class="app-title">MoneyWise</span>
+            </div>
+            <div class="header-right">
+                <button id="darkModeToggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="exportMenuBtn" class="icon-btn">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-page="transactions">
+                <i class="fas fa-list-ul"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-pie"></i>
+                <span>Stats</span>
+            </button>
+            <button class="nav-item" data-page="budget">
+                <i class="fas fa-wallet"></i>
+                <span>Budget</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <!-- Welcome Card -->
+                <div class="welcome-card glass-card">
+                    <div class="welcome-text">
+                        <h2>Hello, <span id="userNameDisplay">User</span>!</h2>
+                        <p>Track your finances smartly</p>
+                    </div>
+                    <div class="welcome-icon">
+                        <i class="fas fa-smile-wink"></i>
+                    </div>
+                </div>
+
+                <!-- Balance Cards -->
+                <div class="cards-grid">
+                    <div class="card glass-card">
+                        <div class="card-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Total Balance</span>
+                            <span class="card-value" id="totalBalance">₹0</span>
+                        </div>
+                    </div>
+                    <div class="card glass-card">
+                        <div class="card-icon income"><i class="fas fa-arrow-up"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Income</span>
+                            <span class="card-value" id="totalIncome">₹0</span>
+                        </div>
+                    </div>
+                    <div class="card glass-card">
+                        <div class="card-icon expense"><i class="fas fa-arrow-down"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Expense</span>
+                            <span class="card-value" id="totalExpense">₹0</span>
+                        </div>
+                    </div>
+                    <div class="card glass-card">
+                        <div class="card-icon savings"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">This Month Savings</span>
+                            <span class="card-value" id="totalSavings">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Ad -->
+                <div id="bannerAd" class="ad-container banner-ad">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-content">
+                        <i class="fas fa-chart-simple"></i>
+                        <span>Track your expenses better!</span>
+                        <button class="ad-close" onclick="closeBannerAd()">✕</button>
+                    </div>
+                </div>
+
+                <!-- Quick Add Button -->
+                <button id="fabAddTransaction" class="fab-btn">
+                    <i class="fas fa-plus"></i> Add Transaction
+                </button>
+
+                <!-- Recent Transactions -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="text-btn" onclick="navigateToPage('transactions')">View All</button>
+                    </div>
+                    <div id="recentTransactions" class="transactions-list"></div>
+                </div>
+            </div>
+
+            <!-- Transactions Page -->
+            <div id="transactionsPage" class="page">
+                <div class="page-header">
+                    <h1>Transactions</h1>
+                    <button id="addTransactionBtn" class="btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search transactions...">
+                    </div>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                    </select>
+                    <input type="month" id="monthFilter" class="month-filter">
+                </div>
+
+                <div id="transactionsList" class="transactions-list"></div>
+                
+                <!-- Native Ad -->
+                <div id="nativeAdContainer" class="native-ad-container"></div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analyticsPage" class="page">
+                <div class="page-header">
+                    <h1>Analytics</h1>
+                    <button id="refreshAnalyticsBtn" class="icon-btn">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card glass-card">
+                        <span class="stat-label">Total Transactions</span>
+                        <span class="stat-value" id="totalTransactions">0</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span class="stat-label">Avg Daily Spend</span>
+                        <span class="stat-value" id="avgDailySpend">₹0</span>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-card">
+                    <h4>Expense by Category</h4>
+                    <canvas id="expensePieChart"></canvas>
+                </div>
+
+                <div class="chart-container glass-card">
+                    <h4>Monthly Trend</h4>
+                    <canvas id="monthlyBarChart"></canvas>
+                </div>
+
+                <div class="insight-card glass-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <h4>Smart Insight</h4>
+                        <p id="smartInsight">Loading insights...</p>
+                    </div>
+                </div>
+
+                <!-- Interstitial Ad Trigger (after analytics view) -->
+            </div>
+
+            <!-- Budget Page -->
+            <div id="budgetPage" class="page">
+                <div class="page-header">
+                    <h1>Budget Planner</h1>
+                </div>
+                
+                <div class="budget-card glass-card">
+                    <label>Monthly Budget Limit</label>
+                    <div class="budget-input-wrapper">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" id="monthlyBudget" class="budget-input" placeholder="Enter amount">
+                    </div>
+                    <div class="budget-progress">
+                        <div id="budgetProgressFill" class="budget-fill"></div>
+                    </div>
+                    <p id="budgetStatus" class="budget-status"></p>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Savings Goals</h3>
+                        <button id="addGoalBtn" class="btn-outline btn-sm">+ Add Goal</button>
+                    </div>
+                    <div id="savingsGoalsList" class="goals-list"></div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <div class="profile-card glass-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="userName">Finance User</h3>
+                        <span class="user-since" id="userSince">Member since 2024</span>
+                    </div>
+                </div>
+
+                <div class="settings-section glass-card">
+                    <h3>Preferences</h3>
+                    <div class="setting-item">
+                        <span><i class="fas fa-globe"></i> Currency</span>
+                        <select id="currencySelect">
+                            <option value="INR">₹ Indian Rupee</option>
+                            <option value="USD">$ US Dollar</option>
+                            <option value="EUR">€ Euro</option>
+                            <option value="GBP">£ British Pound</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <span><i class="fas fa-palette"></i> Theme</span>
+                        <select id="themeSelect">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section glass-card">
+                    <h3>Data Management</h3>
+                    <div class="setting-item">
+                        <span><i class="fas fa-database"></i> Backup Data</span>
+                        <button id="backupBtn" class="small-btn">Export</button>
+                    </div>
+                    <div class="setting-item">
+                        <span><i class="fas fa-upload"></i> Restore Data</span>
+                        <button id="restoreBtn" class="small-btn">Import</button>
+                    </div>
+                    <div class="setting-item">
+                        <span><i class="fas fa-trash-alt"></i> Clear All Data</span>
+                        <button id="clearDataBtn" class="small-btn danger">Clear</button>
+                    </div>
+                </div>
+
+                <div class="app-info glass-card">
+                    <p>MoneyWise v1.0.0</p>
+                    <p>Made with <i class="fas fa-heart"></i> for financial freedom</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Add Transaction Modal -->
+        <div id="transactionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add Transaction</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="type-toggle">
+                        <button id="incomeType" class="type-btn active">Income</button>
+                        <button id="expenseType" class="type-btn">Expense</button>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-rupee-sign"></i>
+                        <input type="number" id="txnAmount" placeholder="Amount" class="modal-input">
+                    </div>
+                    <select id="txnCategory" class="modal-input"></select>
+                    <input type="date" id="txnDate" class="modal-input">
+                    <textarea id="txnNote" placeholder="Note (optional)" class="modal-input" rows="2"></textarea>
+                    <button id="saveTransaction" class="btn-primary w-100">Save Transaction</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Goal Modal -->
+        <div id="goalModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Savings Goal</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="goalName" placeholder="Goal Name (e.g., New Phone)" class="modal-input">
+                    <input type="number" id="goalTarget" placeholder="Target Amount" class="modal-input">
+                    <button id="saveGoal" class="btn-primary w-100">Create Goal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ads.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

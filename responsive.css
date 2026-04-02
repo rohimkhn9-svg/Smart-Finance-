@@ -1,0 +1,150 @@
+/* Responsive Styles */
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .card {
+        padding: 0.875rem;
+    }
+    
+    .card-value {
+        font-size: 1rem;
+    }
+    
+    .main-content {
+        padding: 5rem 0.75rem 5rem;
+    }
+    
+    .filters-bar {
+        flex-direction: column;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .filter-select, .month-filter {
+        width: 100%;
+    }
+    
+    .stats-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .section-header h3 {
+        font-size: 1rem;
+    }
+    
+    .transaction-category {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    
+    .transaction-details h4 {
+        font-size: 0.9rem;
+    }
+    
+    .transaction-amount {
+        font-size: 1rem;
+    }
+    
+    .bottom-nav {
+        padding: 0.5rem 0.75rem 1rem;
+    }
+    
+    .nav-item span {
+        font-size: 0.6rem;
+    }
+    
+    .nav-item i {
+        font-size: 1.2rem;
+    }
+    
+    .app-title {
+        font-size: 1rem;
+    }
+    
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .welcome-text h2 {
+        font-size: 1.1rem;
+    }
+    
+    .welcome-icon {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .main-content {
+        max-width: 550px;
+    }
+}
+
+@media (min-width: 769px) {
+    .main-content {
+        max-width: 600px;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+    body:not(.light) {
+        --glass-bg: rgba(31, 41, 55, 0.95);
+        --light: #1f2937;
+        --white: #111827;
+    }
+}
+
+/* Touch optimizations */
+@media (hover: none) {
+    .glass-card:hover {
+        transform: none;
+    }
+    
+    .fab-btn:hover {
+        transform: none;
+    }
+    
+    .transaction-item:hover {
+        transform: none;
+    }
+}
+
+/* Landscape mode */
+@media (max-height: 500px) and (orientation: landscape) {
+    .main-content {
+        padding: 4rem 1rem 4rem;
+    }
+    
+    .bottom-nav {
+        padding: 0.25rem 1rem 0.5rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .welcome-card {
+        margin-bottom: 0.75rem;
+    }
+}
